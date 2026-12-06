@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="1000" viewBox="0 0 1360 1000">
+<title>VoltAgent — 工程建设路线（建议）</title>
+<desc>预览依据同目录可编辑 draw.io 图源的节点边界、标签、连线端口和折线点生成。</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10" fill="#53657B"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<polyline id="p0-p1" points="400,325 505,325" fill="none" stroke="#53657B" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline id="p1-p2" points="855,325 960,325" fill="none" stroke="#53657B" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline id="stage-acceptance-0" points="225,440 225,600" fill="none" stroke="#53657B" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline id="stage-acceptance-1" points="680,440 680,600" fill="none" stroke="#53657B" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline id="stage-acceptance-2" points="1135,440 1135,600" fill="none" stroke="#53657B" stroke-width="2" marker-end="url(#arrow)"/>
+<g id="title">
+<text x="50" y="62.25" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="30" font-weight="600" fill="#14263D">VoltAgent — 工程建设路线（建议）</text>
+</g>
+<g id="subtitle">
+<text x="50" y="118.675" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="19" font-weight="400" fill="#14263D">复核 2026-12-06 · 基于 72a46c76；顺序表示候选建设优先级，尚未批准或实现。</text>
+</g>
+<g id="p0">
+<rect x="50" y="210" width="350" height="230" rx="12" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
+<text x="66" y="289.3" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">P0  可靠性与部署边界</text>
+<text x="66" y="317.65" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">区分回复与保存结果</text>
+<text x="66" y="346" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">核对鉴权 / 隔离 / 存储</text>
+<text x="66" y="374.35" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">失败可观测，补偿可验证</text>
+</g>
+<g id="p1">
+<rect x="505" y="210" width="350" height="230" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="521" y="289.3" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">P1  契约与质量门禁</text>
+<text x="521" y="317.65" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">补齐受影响包测试策略</text>
+<text x="521" y="346" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">保存 → 重开 → 模型输入</text>
+<text x="521" y="374.35" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">工作流恢复单独验证</text>
+</g>
+<g id="p2">
+<rect x="960" y="210" width="350" height="230" rx="12" fill="#D5E8D4" stroke="#82B366" stroke-width="2"/>
+<text x="976" y="289.3" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">P2  降低维护成本</text>
+<text x="976" y="317.65" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">按职责评估 Agent 拆分</text>
+<text x="976" y="346" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">维护索引 / 源码证据 / 图</text>
+<text x="976" y="374.35" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">修复相关失效文档链接</text>
+</g>
+<g id="a0">
+<rect x="50" y="600" width="350" height="190" rx="12" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
+<text x="66" y="659.3" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">验收：失败结果可检测</text>
+<text x="66" y="687.65" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">落库读回验证补偿与幂等</text>
+<text x="66" y="716" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">具体部署通过鉴权 / 隔离</text>
+<text x="66" y="744.35" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">以及所要求的重启恢复</text>
+</g>
+<g id="a1">
+<rect x="505" y="600" width="350" height="190" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="521" y="659.3" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">验收：行为有有效回归</text>
+<text x="521" y="687.65" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">改动触发预期包级检查</text>
+<text x="521" y="716" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">旧数据与新字段可读取</text>
+<text x="521" y="744.35" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">模型输入断言通过</text>
+</g>
+<g id="a2">
+<rect x="960" y="600" width="350" height="190" rx="12" fill="#D5E8D4" stroke="#82B366" stroke-width="2"/>
+<text x="976" y="659.3" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">验收：接手入口可用</text>
+<text x="976" y="687.65" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">找到实现、消费方与检查</text>
+<text x="976" y="716" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">拆分后公共行为保持兼容</text>
+<text x="976" y="744.35" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">图与正文随源码更新</text>
+</g>
+<g id="legend">
+<text x="50" y="910.85" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="19" font-weight="400" fill="#14263D">红：可靠性与部署前提　 蓝：回归与门禁　 绿：维护成本</text>
+<text x="50" y="936.5" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="19" font-weight="400" fill="#14263D">验收是后续实施条件；当前已执行的检查单列在 docs/VERIFICATION.md。</text>
+</g>
+</svg>

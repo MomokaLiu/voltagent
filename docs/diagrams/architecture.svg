@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="1040" viewBox="0 0 1360 1040">
+<title>VoltAgent — 模块职责与主要依赖</title>
+<desc>预览依据同目录可编辑 draw.io 图源的节点边界、标签、连线端口和折线点生成。</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10" fill="#53657B"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<polyline id="app-server" points="380,260 500,260" fill="none" stroke="#53657B" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline id="server-agent" points="670,330 670,450" fill="none" stroke="#53657B" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline id="workflow-agent" points="960,260 900,260 900,385 755,385 755,450" fill="none" stroke="#53657B" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline id="agent-subagent" points="840,520 960,520" fill="none" stroke="#53657B" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline id="agent-trace" points="500,520 380,520" fill="none" stroke="#53657B" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline id="agent-provider" points="585,590 585,650 215,650 215,710" fill="none" stroke="#53657B" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline id="agent-memory" points="755,590 755,710" fill="none" stroke="#53657B" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline id="memory-storage" points="840,780 960,780" fill="none" stroke="#53657B" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline id="workflow-state" points="1310,260 1330,260 1330,650 1135,650 1135,710" fill="none" stroke="#53657B" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
+<g id="title">
+<text x="50" y="62.25" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="30" font-weight="600" fill="#14263D">VoltAgent — 模块职责与主要依赖</text>
+</g>
+<g id="subtitle">
+<text x="50" y="118.675" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="19" font-weight="400" fill="#14263D">本轮复核 2026-12-06 · 快照 72a46c76；实线为源码调用 / 组装，虚线为配置的持久化路径。</text>
+</g>
+<g id="app">
+<rect x="50" y="190" width="330" height="140" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="66" y="238.475" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">应用 / SDK</text>
+<text x="66" y="266.825" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">Agent 与服务端配置</text>
+<text x="66" y="295.175" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">examples / packages/sdk</text>
+</g>
+<g id="http">
+<rect x="500" y="190" width="340" height="140" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="516" y="238.475" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">HTTP 边界</text>
+<text x="516" y="266.825" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">server-hono → server-core</text>
+<text x="516" y="295.175" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">路由 / 鉴权 / Agent 查找</text>
+</g>
+<g id="workflow">
+<rect x="960" y="190" width="350" height="140" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="976" y="238.475" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">工作流</text>
+<text x="976" y="266.825" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">类型化步骤 / 检查点</text>
+<text x="976" y="295.175" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">andAgent / 挂起 / 恢复</text>
+</g>
+<g id="tracing">
+<rect x="50" y="450" width="330" height="140" rx="12" fill="#F5F5F5" stroke="#666666" stroke-width="2"/>
+<text x="66" y="498.475" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">可观测性</text>
+<text x="66" y="526.825" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">OpenTelemetry span / 事件</text>
+<text x="66" y="555.175" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">导出器 / 外部 VoltOps</text>
+</g>
+<g id="agent">
+<rect x="500" y="450" width="340" height="140" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="516" y="498.475" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">Agent 运行时</text>
+<text x="516" y="526.825" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">上下文 / 工具 / 重试</text>
+<text x="516" y="555.175" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">core/src/agent/agent.ts</text>
+</g>
+<g id="subagent">
+<rect x="960" y="450" width="350" height="140" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="976" y="498.475" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">SubAgentManager</text>
+<text x="976" y="526.825" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">任务委派 / 共享上下文</text>
+<text x="976" y="555.175" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">父子 Agent 元数据</text>
+</g>
+<g id="provider">
+<rect x="50" y="710" width="330" height="140" rx="12" fill="#F5F5F5" stroke="#666666" stroke-width="2"/>
+<text x="66" y="758.475" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">模型与工具</text>
+<text x="66" y="786.825" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">AI SDK 提供者 / Zod 工具</text>
+<text x="66" y="815.175" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">模型推理 / 工具副作用</text>
+</g>
+<g id="memory">
+<rect x="500" y="710" width="340" height="140" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="516" y="758.475" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">记忆处理链路</text>
+<text x="516" y="786.825" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">缓冲区 → 队列 → 管理器</text>
+<text x="516" y="815.175" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">Memory / StorageAdapter</text>
+</g>
+<g id="storage">
+<rect x="960" y="710" width="350" height="140" rx="12" fill="#D5E8D4" stroke="#82B366" stroke-width="2"/>
+<text x="976" y="758.475" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">持久化存储</text>
+<text x="976" y="786.825" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">LibSQL / Postgres / 适配器</text>
+<text x="976" y="815.175" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">消息 / 步骤 / 状态</text>
+</g>
+<g id="legend">
+<text x="50" y="955.85" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="19" font-weight="400" fill="#14263D">蓝：运行时 / 协议　 绿：存储　 灰：外部边界　 虚线：已配置的工作流存储</text>
+<text x="50" y="981.5" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="19" font-weight="400" fill="#14263D">入口与连线依据见 docs/ARCHITECTURE.md；本图仅呈现主要关系。</text>
+</g>
+</svg>

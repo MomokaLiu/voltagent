@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="1110" viewBox="0 0 1360 1110">
+<title>VoltAgent — 请求、工具结果与记忆生命周期</title>
+<desc>预览依据同目录可编辑 draw.io 图源的节点边界、标签、连线端口和折线点生成。</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10" fill="#53657B"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<polyline id="request-prepare" points="400,270 500,270" fill="none" stroke="#53657B" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline id="prepare-model" points="840,270 960,270" fill="none" stroke="#53657B" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline id="model-buffer" points="1135,340 1135,480" fill="none" stroke="#53657B" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline id="buffer-queue" points="960,550 840,550" fill="none" stroke="#53657B" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline id="queue-manager" points="500,550 400,550" fill="none" stroke="#53657B" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline id="manager-db" points="137.5,620 137.5,750" fill="none" stroke="#53657B" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline id="manager-failure" points="312.5,620 312.5,690 670,690 670,750" fill="none" stroke="#53657B" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline id="db-replay" points="225,890 225,955 1135,955 1135,890" fill="none" stroke="#53657B" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline id="replay-prepare" points="1310,820 1330,820 1330,160 789,160 789,200" fill="none" stroke="#53657B" stroke-width="2" marker-end="url(#arrow)"/>
+<g id="title">
+<text x="50" y="62.25" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="30" font-weight="600" fill="#14263D">VoltAgent — 请求、工具结果与记忆生命周期</text>
+</g>
+<g id="subtitle">
+<text x="50" y="118.675" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="19" font-weight="400" fill="#14263D">本轮复核 2026-12-06 · 正常路径、关闭重开后的模型输入与写入失败分别验证。</text>
+</g>
+<g id="request">
+<rect x="50" y="200" width="350" height="140" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="66" y="248.475" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">1  HTTP 请求</text>
+<text x="66" y="276.825" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">POST /agents/:id/text</text>
+<text x="66" y="305.175" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">输入 / 用户 / 会话</text>
+</g>
+<g id="prepare">
+<rect x="500" y="200" width="340" height="140" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="516" y="248.475" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">2  准备模型上下文</text>
+<text x="516" y="276.825" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">历史 / 指令 / 工具</text>
+<text x="516" y="305.175" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">UIMessage → 模型消息</text>
+</g>
+<g id="model-tool">
+<rect x="960" y="200" width="350" height="140" rx="12" fill="#F5F5F5" stroke="#666666" stroke-width="2"/>
+<text x="976" y="248.475" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">3  模型 / 工具循环</text>
+<text x="976" y="276.825" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">AI SDK + tool.execute</text>
+<text x="976" y="305.175" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">stopWhen / maxSteps</text>
+</g>
+<g id="buffer">
+<rect x="960" y="480" width="350" height="140" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="976" y="528.475" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">4  会话缓冲区</text>
+<text x="976" y="556.825" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">onStepFinish → 合并</text>
+<text x="976" y="585.175" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">推理 / 工具 / 文本</text>
+</g>
+<g id="queue">
+<rect x="500" y="480" width="340" height="140" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="516" y="528.475" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">5  记忆持久化队列</text>
+<text x="516" y="556.825" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">刷新 / 默认防抖 200 ms</text>
+<text x="516" y="585.175" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">取出并清空待保存消息</text>
+</g>
+<g id="manager">
+<rect x="50" y="480" width="350" height="140" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="66" y="528.475" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">6  记忆管理器</text>
+<text x="66" y="556.825" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">确认会话存在</text>
+<text x="66" y="585.175" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">Memory → 存储适配器</text>
+</g>
+<g id="database">
+<rect x="50" y="750" width="350" height="140" rx="12" fill="#D5E8D4" stroke="#82B366" stroke-width="2"/>
+<text x="66" y="784.3" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">7  LibSQL</text>
+<text x="66" y="812.65" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">键：会话 ID + 消息 ID</text>
+<text x="66" y="841" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">插入或更新片段 / 元数据</text>
+<text x="66" y="869.35" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">步骤独立存储</text>
+</g>
+<g id="failure">
+<rect x="500" y="750" width="340" height="140" rx="12" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
+<text x="516" y="784.3" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">存储失败</text>
+<text x="516" y="812.65" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">错误 span 与日志</text>
+<text x="516" y="841" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">保存调用可能正常结束</text>
+<text x="516" y="869.35" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">回复仍可能成功</text>
+</g>
+<g id="replay">
+<rect x="960" y="750" width="350" height="140" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="976" y="798.475" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">8  下一轮会话</text>
+<text x="976" y="826.825" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">关闭重开存储 / 重建 Agent</text>
+<text x="976" y="855.175" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#14263D">模型收到嵌套工具字段</text>
+</g>
+<g id="legend">
+<text x="50" y="1041.2" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="18" font-weight="400" fill="#14263D">蓝：执行 / 状态　 绿：持久化写入　 红：失败　 灰：模型 / 工具边界</text>
+<text x="50" y="1065.5" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="18" font-weight="400" fill="#14263D">工作流检查点使用独立状态路径，见 docs/DATAFLOW.md；生成成功不等于保存成功。</text>
+</g>
+</svg>

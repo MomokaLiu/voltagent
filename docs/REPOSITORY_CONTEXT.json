@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "scope": "当前本地 VoltAgent 源码快照的工程上下文",
+  "source_snapshot": {
+    "commit": "72a46c76b4507e1f98b41d5050a92bd30587eb70",
+    "code_date_asia_shanghai": "2026-09-28",
+    "core_version": "2.11.0",
+    "inspected_on": "2026-12-06",
+    "remote_latest_checked": false
+  },
+  "entry": "docs/README.md",
+  "topics": {
+    "architecture": "docs/ARCHITECTURE.md",
+    "dataflow": "docs/DATAFLOW.md",
+    "development": "docs/DEVELOPMENT.md",
+    "proposals": "docs/ROADMAP.md",
+    "verification": "docs/VERIFICATION.md",
+    "audit": "docs/AUDIT.md",
+    "handoff": "HANDOFF.md"
+  },
+  "source_fingerprints": {
+    "package.json": "aa40da60dfdf8b0641cb86b10424ab050ce073108122b1660840c6480a899b2f",
+    "pnpm-lock.yaml": "1602768262adf9d34892adead70e3ae38efa8b5220acc5e048200d71b8c67cbf",
+    "pnpm-workspace.yaml": "076531cbdf5aa8009ebf6d22c153e63acec67bb54d38a481d522633a97f0ea47",
+    "nx.json": "0e357fa1ecb903094b9384981114782d21edd450f8484f2d29a31b3064dcecd2",
+    ".github/workflows/pull-request.yml": "d2b97a469d67d4806e62053b23c337e0a4ec4bb539f117945b000039b807b43d",
+    "packages/core/src/voltagent.ts": "609a2061739aec10e5f86ef5abb1785a0f544bbef43db521cf7dd35e23909fbc",
+    "packages/core/src/agent/agent.ts": "117bb03712d1685d33e7dbc38f16e92a92895abf29690426ab0b6d3aaae60e31",
+    "packages/core/src/agent/conversation-buffer.ts": "d734e554fee44770beb1e04222bdd36e6cc159079cd0a977167d64e6a10c9657",
+    "packages/core/src/agent/memory-persist-queue.ts": "98550092da0f9d9bc1ab229d739199c8cc2ac02b0dd8e7522ec03d11b01f0b4c",
+    "packages/core/src/memory/manager/memory-manager.ts": "aeeef87c271833e95b8c671fca35dd05d2cb3e2d186770f69f90f8029ce05c7c",
+    "packages/core/src/memory/index.ts": "ca0e938553076828862a8c4151f35910a1db10d7016796c180d75840eb247374",
+    "packages/core/src/memory/types.ts": "e9aabd5a7806b00f71a5b55b696ec4feffa9a0090330fb3f562249135f7ffbdc",
+    "packages/core/src/utils/message-converter.ts": "3c1cdf5dc187e71084202647acd02a414055d2fd1744ae4a64b252b4e8bb35d8",
+    "packages/core/src/agent/subagent/index.ts": "7d9fc09450f7b867b2e24fe52bff2162a33aacd96f7f54fd8f4afbe921ff6b80",
+    "packages/core/src/agent/apply-summarization.ts": "43a400adc982ab51599a5609c61e26d48c8ba1e2d946d22106625e0526fdce60",
+    "packages/core/src/agent/open-telemetry/trace-context.ts": "79a1c503e9428a15dd662efa110b6429ab6f42438ab507adf270cf3bac3bf58e",
+    "packages/core/src/workflow/core.ts": "95d81d2d8f1e941a7b773038fed5538e91fe0307683730599367253ebcfc0783",
+    "packages/core/src/workflow/steps/and-agent.ts": "745a8fef714370bb748775ff846de1e68ed292067c7a6367faee338c8cf85b7f",
+    "packages/core/src/tool/manager/ToolManager.ts": "91c9c75a5d15f173931d559e930f2f73212c8e624a9567d1dfb552aec1bfb180",
+    "packages/server-hono/src/routes/index.ts": "0325911733355f597f61338170b85a22819e2ef84e534b7306e1f9db1c31ab76",
+    "packages/server-hono/src/app-factory.ts": "6ad73210a9ccdc1bbb2d760a9cf3c92fb7b8ef3039515d2e7b25fc5cf3396ad8",
+    "packages/server-core/src/handlers/agent.handlers.ts": "1a1bac7fad44e448b595cd007a37b96d64fe1a492cfe7ab4dcfcf77b9922d8b7",
+    "packages/libsql/src/memory-core.ts": "06f4b9d3506ceaa54dba4d40872b126f0ddb62a1b6bfdab25bd5b82368155f1a",
+    "packages/e2e/src/message-persistence.libsql.e2e.spec.ts": "e6385caaf7a3a579105a868abad77ba5c51215031e86a93ef093a582dd55b908",
+    "packages/e2e/src/message-persistence.shared.ts": "01e244fc0d1ccf65e3fb3489f4558ea6847917193bd7e544cbec0b654b854e36",
+    "packages/rag/src/index.ts": "17d1ef158dcfd014517cfddcbb77a29cb09c33c8e07e07d38b40cc5a2db79591",
+    "packages/evals/src/experiment/run-experiment.ts": "02f4e42d4da4e204357016578a2865e1ad9167cb40aa2fc8eb3f2260648f1623"
+  },
+  "last_runtime_verification": {
+    "date": "2026-12-06",
+    "code_commit": "72a46c76b4507e1f98b41d5050a92bd30587eb70",
+    "environment": {
+      "os": "macOS ARM64",
+      "node": "26.13.0",
+      "pnpm": "8.10.5"
+    },
+    "build_projects": 9,
+    "spec_files_selected": 21,
+    "passed": 281,
+    "failed": 0,
+    "skipped": 1,
+    "temporary_supplementary_tests_included": 3,
+    "permanent_suite_extended": false,
+    "scope": "重跑选定 Core / Hono / LibSQL 测试、本地 LibSQL E2E 及三个临时补充用例；未覆盖全部仓库检查",
+    "run_id": "rerun-20261206",
+    "started_at": "2026-12-06T18:52:05+08:00",
+    "completed_at": "2026-12-06T18:56:15+08:00",
+    "model_input_tool_payload_roundtrip_verified": true,
+    "nx_build_cache_disabled": true,
+    "dependencies_reused": true
+  },
+  "freshness_rules": [
+    "即使 HEAD 相同，也要比较相关文件内容及未提交改动。",
+    "仅修改文档的提交不会使未变化的源码指纹失效。",
+    "相关文件变化时，重新阅读其符号和消费方，并更新依赖它的结论与图。",
+    "实际重跑前，历史运行结果保留原验证日期。"
+  ],
+  "previous_runtime_verification": {
+    "date": "2026-12-06",
+    "code_commit": "72a46c76b4507e1f98b41d5050a92bd30587eb70",
+    "environment": {
+      "os": "macOS ARM64",
+      "node": "26.13.0",
+      "pnpm": "8.10.5"
+    },
+    "build_projects": 9,
+    "spec_files_selected": 20,
+    "passed": 280,
+    "failed": 0,
+    "skipped": 1,
+    "temporary_supplementary_tests_included": 2,
+    "permanent_suite_extended": false,
+    "scope": "选定的 Core / Hono / LibSQL 测试、本地 LibSQL E2E 及两个临时核验用例；未覆盖全部仓库检查"
+  },
+  "documentation_language": "zh-CN",
+  "diagrams": {
+    "architecture": "docs/diagrams/architecture.drawio",
+    "dataflow": "docs/diagrams/dataflow.drawio",
+    "roadmap": "docs/diagrams/roadmap.drawio"
+  }
+}
