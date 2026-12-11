@@ -1,14 +1,23 @@
 # VoltAgent 中文工程文档与诊断交接
 
-更新：2026-12-06，Asia/Shanghai。状态：工程文档与选定行为验证已完成；后续源码建设仍按建议状态管理。
+更新于 2026 年 12 月 11 日。本轮基于同一源码快照，补齐最小启动说明和四张系统地图。`examples/with-tools` 装配到 `GET /agents` 的路径已经按源码核对。12 月 6 日的构建与运行结果仍按历史记录引用。
+
+## 接手先从哪里开始
+
+从 [AGENTS.md](AGENTS.md) 进入 [最小启动说明](docs/QUICK-START.md)。先找 `examples/with-tools` 的装配代码，确认服务和 Agent 注册如何通过 `GET /agents` 交到调用方，再从[四张地图](docs/ARCHITECTURE-MAP.md)选择要看的边界。
+
+- 如果要改 HTTP 行为，先看 Hono 路由和 `server-core` 的处理器。
+- 如果要改工具结果保存，先看步骤回调、缓冲合并和记忆管理器。沿同一条消息走到 LibSQL，再看下一轮读取。
+- 如果要改挂起和恢复，先看 `workflow/core.ts` 的恢复位置和状态后端，再决定要读哪一份检查点。
 
 ## 目标与版本
 
 本轮目标是让下一位 Agent 从仓库本身找到模块、数据流、改动消费方和验证入口。交付为中文工程说明、可编辑 draw.io 图、建设建议及可复现证据，没有修改运行实现、依赖清单或锁文件。
 
 - 源码基准：`72a46c76b4507e1f98b41d5050a92bd30587eb70`，core `2.11.0`。
-- 文档分支：`codex/voltagent-zh-handoff-20261206`。本文件随文档提交；用 `git log -1 -- HANDOFF.md` 查询其实际提交版本。
+- 文档分支：`codex/voltagent-zh-handoff-20261206`。此前的中文交接提交为 `bd4493d7`，本轮补充基于这个检出。
 - 上游：`VoltAgent/voltagent`；本次文档目标：`MomokaLiu/voltagent` 的上述分支，未要求向上游发起 PR 或合入。
+- 本轮工程材料从 [接手图索引](docs/ARCHITECTURE-MAP.md)进入，包含四页可编辑图源和逐页 SVG。配套报告把痛点、已有能力与风险放在架构之前，便于先判断业务问题，再沿图定位实现。
 - `CLAUDE.md` 继续链接到 `AGENTS.md`，原有工程规则保留。源码 HEAD 后续变化时，先比较相关指纹再复用结论。
 
 新建 fork 的 `main` 跟随创建时的上游版本，可能晚于本文分析基准；本次文档分支固定在已验证的 `72a46c76`。核验范围以本分支及源码指纹为准，向较新版本移植时需要重新检查相关结论。
@@ -24,7 +33,7 @@
 | [开发指南](docs/DEVELOPMENT.md) | 固定工具版本、跨包依赖、字段与存储变更注意事项 |
 | [建设计划](docs/ROADMAP.md) | R1–R5 的证据、候选落点、验收和状态 |
 | [验证记录](docs/VERIFICATION.md#rerun-20261206)与[源码指纹](docs/REPOSITORY_CONTEXT.json) | 历史 / 本轮结果、覆盖边界和失效条件 |
-| [三张可编辑图](docs/diagrams/README.md) | 架构、数据流、建设顺序；同目录 SVG 为同源预览 |
+| [四张接手图](docs/ARCHITECTURE-MAP.md) · [旧专题图索引](docs/diagrams/README.md) | 新图用于定位系统，旧图包含原始专题和建设顺序 |
 | [复现附件](docs/verification-fixtures/README.md) | 三个补充实验的两个临时 spec；未加入永久测试或 CI |
 
 ## 已验证事实与关键边界
@@ -53,4 +62,4 @@
 
 ## 关联技能的后续维护
 
-本轮方法已回填到独立的 [Myskills 仓库](https://github.com/MomokaLiu/Myskills/tree/661248cf2cad65c0feda35e4ba6e2b3c26937ee3)，由 `large-repo-mastery` 负责定位 / 影响面和行为闭环，`repo-insight-to-feishu` 负责全仓诊断、项目沉淀与按需汇报。默认中文、统计集合、封装格式核对、本轮 / 历史证据和图文同步流程均已纳入。该仓库今天的最终更新为 PR #138 / #139，其他阶段更新保留在其历史中；后续个人技能发布仍走该仓库既有的 SkillTopia 单技能 PR 流程。
+本轮方法已回填到独立的 [Myskills 仓库](https://github.com/MomokaLiu/Myskills)。`large-repo-mastery` 负责定位影响面和确认最小闭环，`repo-insight-to-feishu` 负责沉淀和汇报。12 月 11 日的接手流程更新见 [#273](https://github.com/MomokaLiu/Myskills/pull/273) 至 [#276](https://github.com/MomokaLiu/Myskills/pull/276)。后续技能发布沿用 SkillTopia 的单技能 PR 流程。

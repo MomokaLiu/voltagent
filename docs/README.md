@@ -4,7 +4,7 @@
 
 VoltAgent 是一个 TypeScript Agent 执行框架。应用提供模型、工具、记忆存储和可选的服务端；框架负责准备上下文、执行工具、管理会话与工作流状态，并输出遥测数据。
 
-先阅读根目录的 [Agent 规则](../AGENTS.md)，再按下表选择任务入口。本文基于源码快照 `72a46c76`（core `2.11.0`），核对日期为 2026-12-06，描述的是当前检出版本。
+先阅读根目录的 [Agent 规则](../AGENTS.md) 和 [本轮交接](../HANDOFF.md)，再从[最小启动](QUICK-START.md)和[四张系统地图](ARCHITECTURE-MAP.md)开始。源码快照为 `72a46c76`（core `2.11.0`），接手路径于 2026 年 12 月 11 日重新核对。
 
 <a id="choose-the-next-document"></a>
 
@@ -13,6 +13,8 @@ VoltAgent 是一个 TypeScript Agent 执行框架。应用提供模型、工具�
 | 任务 | 阅读材料 | 实现入口 |
 | --- | --- | --- |
 | 继续本轮工作 | [交接文档](../HANDOFF.md) | 当前版本、关键决策、验证边界与第一项行动 |
+| 启动最小示例并确认 Agent 已注册 | [最小启动](QUICK-START.md) | [with-tools 的装配入口](../examples/with-tools/src/index.ts) |
+| 从请求追到状态与结果 | [四张地图](ARCHITECTURE-MAP.md) | 模块、调用、数据读写和工作流生命周期 |
 | 查看本轮完整诊断与证据边界 | [六维诊断](AUDIT.md) | 仓库演进、工程配置、质量门禁、运行边界及后续建设 |
 | 理解模块边界与各包职责 | [架构说明](ARCHITECTURE.md) | [VoltAgent 组装入口](../packages/core/src/voltagent.ts)、[包结构](structure.md) |
 | 追踪请求、工具结果或已保存的会话 | [数据流](DATAFLOW.md) | [Agent](../packages/core/src/agent/agent.ts)、[缓冲区](../packages/core/src/agent/conversation-buffer.ts)、[持久化队列](../packages/core/src/agent/memory-persist-queue.ts) |
@@ -39,4 +41,4 @@ VoltAgent 是一个 TypeScript Agent 执行框架。应用提供模型、工具�
 
 可编辑图源及由其生成的 SVG 预览位于 [diagrams/](diagrams/README.md)。新 Agent 可以直接使用这些项目内文档，无须依赖飞书账号、此前聊天或某台机器上的产物目录。
 
-本轮于 2026-12-06 重新完成画像、源码核验、9 个相关项目构建与选定测试，最终 281 通过、0 失败、1 跳过。具体范围和新增工具字段回放检查见[本轮验证](VERIFICATION.md#rerun-20261206)。
+2026 年 12 月 6 日曾完成 9 个相关项目构建与选定测试，最终 281 通过、0 失败、1 跳过。具体范围和工具字段回放检查见[历史验证](VERIFICATION.md#rerun-20261206)。

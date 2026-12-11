@@ -2,6 +2,10 @@
 
 # 可编辑工程图
 
+## 接手导航
+
+[四张系统地图](../ARCHITECTURE-MAP.md)把模块依赖、核心调用链、数据流和状态机放进[四页 draw.io](onboarding/system-map.drawio)。每页另有 SVG 预览。下表收录原有专题图。
+
 | 主题 | 可编辑图源 | 文档预览 | 说明与依据 |
 | --- | --- | --- | --- |
 | 模块职责与依赖 | [architecture.drawio](architecture.drawio) | [architecture.svg](architecture.svg) | [架构说明](../ARCHITECTURE.md) |

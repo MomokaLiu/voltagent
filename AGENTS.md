@@ -22,9 +22,9 @@ VoltAgent 帮助开发者构建具备记忆、工具、可观测性和子 Agent 
 
 ## 工程接手入口
 
-接手仓库或进行跨包行为变更时，先阅读 [`docs/README.md`](./docs/README.md)。它按任务指向实现路径、架构与数据流图、开发注意事项、建设建议和带日期的验证记录。阅读相关专题后，先对照当前检出版本核实其源码依据，再修改行为。下文已有项目规则继续适用。
+接手先从 [`HANDOFF.md`](./HANDOFF.md) 确认版本和下一步。用[最小启动说明](./docs/QUICK-START.md)找到 Hono 服务与 Agent 注册，再从[四张系统地图](./docs/ARCHITECTURE-MAP.md)按问题查模块依赖、核心调用链、数据流和工作流状态机。
 
-本轮版本、验证边界与下一步见 [`HANDOFF.md`](./HANDOFF.md)。
+跨包变更前，从 [工程索引](./docs/README.md) 进入相关专题并对照当前源码。下文的实现与提交规则继续适用。
 <!-- repository-context end -->
 
 <a id="validating-changes"></a>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="458" viewBox="0 0 820 458" role="img">
+<title>数据流</title>
+<rect width="820" height="458" fill="#fff"/>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#54788C"/></marker></defs>
+<g font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+<text x="24" y="41" font-size="26" font-weight="700" fill="#193044">数据流</text>
+<text x="24" y="68" font-size="15" font-weight="400" fill="#193044">会话记忆如何从工具结果写入，再在同一用户和会话的下一轮读回。</text>
+<rect x="24" y="109" width="172" height="62" rx="10" fill="#EAF2FA" stroke="#82A4BC"/>
+<text x="110.0" y="134" text-anchor="middle" font-size="16" font-weight="700" fill="#193044">本轮工具结果</text>
+<text x="110.0" y="155" text-anchor="middle" font-size="13" fill="#3E5B6F">AI SDK ModelMessage</text>
+<rect x="224" y="109" width="172" height="62" rx="10" fill="#EAF2FA" stroke="#82A4BC"/>
+<text x="310.0" y="134" text-anchor="middle" font-size="16" font-weight="700" fill="#193044">转为界面消息</text>
+<text x="310.0" y="155" text-anchor="middle" font-size="13" fill="#3E5B6F">UIMessage 工具片段</text>
+<rect x="424" y="109" width="172" height="62" rx="10" fill="#EAF2FA" stroke="#82A4BC"/>
+<text x="510.0" y="134" text-anchor="middle" font-size="16" font-weight="700" fill="#193044">合并待写片段</text>
+<text x="510.0" y="155" text-anchor="middle" font-size="13" fill="#3E5B6F">ConversationBuffer</text>
+<rect x="624" y="109" width="172" height="62" rx="10" fill="#EAF2FA" stroke="#82A4BC"/>
+<text x="710.0" y="134" text-anchor="middle" font-size="16" font-weight="700" fill="#193044">按会话排队</text>
+<text x="710.0" y="155" text-anchor="middle" font-size="13" fill="#3E5B6F">MemoryPersistQueue</text>
+<rect x="24" y="237" width="172" height="62" rx="10" fill="#E6F5EF" stroke="#70A994"/>
+<text x="110.0" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="#193044">组装下一轮输入</text>
+<text x="110.0" y="283" text-anchor="middle" font-size="13" fill="#3E5B6F">convertToModelMessages</text>
+<rect x="224" y="237" width="172" height="62" rx="10" fill="#EAF2FA" stroke="#82A4BC"/>
+<text x="310.0" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="#193044">读取用户会话历史</text>
+<text x="310.0" y="283" text-anchor="middle" font-size="13" fill="#3E5B6F">getMessages</text>
+<rect x="424" y="237" width="172" height="62" rx="10" fill="#E6F5EF" stroke="#70A994"/>
+<text x="510.0" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="#193044">按会话和消息写入</text>
+<text x="510.0" y="283" text-anchor="middle" font-size="13" fill="#3E5B6F">LibSQL 消息表</text>
+<rect x="624" y="237" width="172" height="62" rx="10" fill="#EAF2FA" stroke="#82A4BC"/>
+<text x="710.0" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="#193044">委托存储适配器</text>
+<text x="710.0" y="283" text-anchor="middle" font-size="13" fill="#3E5B6F">MemoryManager</text>
+<rect x="624" y="348" width="172" height="62" rx="10" fill="#FBEDEB" stroke="#B77B7B"/>
+<text x="710.0" y="373" text-anchor="middle" font-size="16" font-weight="700" fill="#193044">写入失败</text>
+<text x="710.0" y="394" text-anchor="middle" font-size="13" fill="#3E5B6F">记录错误，回复仍可能返回</text>
+<path d="M196 140 L224 140" fill="none" stroke="#54788C" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M396 140 L424 140" fill="none" stroke="#54788C" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M596 140 L624 140" fill="none" stroke="#54788C" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M710 171 L710 237" fill="none" stroke="#54788C" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M624 268 L596 268" fill="none" stroke="#54788C" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M424 268 L396 268" fill="none" stroke="#54788C" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M224 268 L196 268" fill="none" stroke="#54788C" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M710 299 L710 348" fill="none" stroke="#54788C" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="5 4"/>
+<text x="27" y="419" font-size="14" font-weight="400" fill="#193044">按 toolCallId 合并。同一工具输出可以是 assistant 消息中的 JSON 片段。</text>
+<text x="27" y="442" font-size="14" font-weight="400" fill="#193044">是否读取和写入取决于 userId、conversationId、记忆选项和执行阶段。</text>
+</g></svg>

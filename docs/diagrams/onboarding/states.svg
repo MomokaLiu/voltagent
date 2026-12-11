@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="493" viewBox="0 0 820 493" role="img">
+<title>状态机</title>
+<rect width="820" height="493" fill="#fff"/>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#54788C"/></marker></defs>
+<g font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+<text x="24" y="41" font-size="26" font-weight="700" fill="#193044">状态机</text>
+<text x="24" y="68" font-size="15" font-weight="400" fill="#193044">工作流状态以 executionId 为键，步骤暂停后由独立恢复入口继续。</text>
+<rect x="27" y="187" width="196" height="62" rx="10" fill="#EAF2FA" stroke="#82A4BC"/>
+<text x="125.0" y="212" text-anchor="middle" font-size="16" font-weight="700" fill="#193044">创建一次执行</text>
+<text x="125.0" y="233" text-anchor="middle" font-size="13" fill="#3E5B6F">workflow.run / stream</text>
+<rect x="304" y="187" width="196" height="62" rx="10" fill="#E6F5EF" stroke="#70A994"/>
+<text x="402.0" y="212" text-anchor="middle" font-size="16" font-weight="700" fill="#193044">执行中</text>
+<text x="402.0" y="233" text-anchor="middle" font-size="13" fill="#3E5B6F">running</text>
+<rect x="304" y="352" width="196" height="62" rx="10" fill="#FEF4E4" stroke="#B99157"/>
+<text x="402.0" y="377" text-anchor="middle" font-size="16" font-weight="700" fill="#193044">已挂起</text>
+<text x="402.0" y="398" text-anchor="middle" font-size="13" fill="#3E5B6F">suspended / 检查点</text>
+<rect x="598" y="93" width="196" height="62" rx="10" fill="#E6F5EF" stroke="#70A994"/>
+<text x="696.0" y="118" text-anchor="middle" font-size="16" font-weight="700" fill="#193044">正常完成</text>
+<text x="696.0" y="139" text-anchor="middle" font-size="13" fill="#3E5B6F">completed</text>
+<rect x="598" y="187" width="196" height="62" rx="10" fill="#FBEDEB" stroke="#B77B7B"/>
+<text x="696.0" y="212" text-anchor="middle" font-size="16" font-weight="700" fill="#193044">执行异常</text>
+<text x="696.0" y="233" text-anchor="middle" font-size="13" fill="#3E5B6F">error</text>
+<rect x="598" y="281" width="196" height="62" rx="10" fill="#FEF4E4" stroke="#B99157"/>
+<text x="696.0" y="306" text-anchor="middle" font-size="16" font-weight="700" fill="#193044">取消执行</text>
+<text x="696.0" y="327" text-anchor="middle" font-size="13" fill="#3E5B6F">cancelled</text>
+<path d="M223 218 L304 218" fill="none" stroke="#54788C" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M500 199.4 L535 199.4 L535 124 L598 124" fill="none" stroke="#54788C" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M500 218 L598 218" fill="none" stroke="#54788C" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M500 236.6 L535 236.6 L535 312 L598 312" fill="none" stroke="#54788C" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M353 249 L353 352" fill="none" stroke="#54788C" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M454.92 352 L454.92 249" fill="none" stroke="#54788C" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="257" y="301" font-size="13" font-weight="400" fill="#193044">步骤请求挂起</text>
+<text x="465" y="301" font-size="13" font-weight="400" fill="#193044">校验并恢复</text>
+<text x="27" y="460" font-size="14" font-weight="400" fill="#193044">显式运行或工作流记忆优先，其次全局记忆，最后回退内存。跨进程恢复需要读到检查点。</text>
+</g></svg>
